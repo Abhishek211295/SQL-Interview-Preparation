@@ -5,7 +5,7 @@ Table:
     Employee
 
 Concepts Used:
-    CTE, INNER JOIN, MAX(), GROUP BY
+    CTE, INNER JOIN, AVG(), GROUP BY
 */
 
 -- Solution:
