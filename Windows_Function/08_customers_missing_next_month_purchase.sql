@@ -9,4 +9,4 @@ select *, lead(Prev_Month_Sales) over(partition by customer_id order by Prev_Mon
 from cte
 )
 select* from cte2
-where datediff(month, Prev_Month_Sales, current_sales)=1
+where datediff(month, Prev_Month_Sales, current_sales)>1
