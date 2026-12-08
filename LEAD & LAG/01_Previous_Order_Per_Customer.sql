@@ -2,12 +2,13 @@
 
 --select * from orders
 
-select 
-order_id, 
-customer_id, 
-order_date, 
-sales, 
-lag(sales) over(partition by customer_id order by order_date) as Previous_order_amount, 
-lag(order_date) over(partition by customer_id order by order_date) as previous_order_date
+with cte as (Select
+Order_id, Customer_id, SUM(Sales) as total_sales, Order_date
 from orders
+group by Order_id, Customer_id, Order_date
+)
+select *, 
+LAG(total_sales) over(partition by customer_id order by order_date) as Previous_order_amount, 
+LAG(order_date) over(partition by customer_id order by order_date) as Previous_order_date
+from cte
 
