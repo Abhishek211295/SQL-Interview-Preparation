@@ -21,4 +21,4 @@ select id
 from linkedin_day8
 where skills in ('SQL', 'Python', 'Java')
 group by id
-having count(distinct Skills) = 3
+having count(distinct Skills) = 33
