@@ -2,7 +2,7 @@
 
 With cte as (
 select order_id, customer_id, order_date, 
-lag(order_date) over(partition by customer_id order by order_date) as Previous_Order_date
+lag(order_date) over(partition by customer_id order by order_date asc) as Previous_Order_date
 from orders
 )
 select*, DATEDIFF(day, Previous_Order_date, order_date) as Day_Difference
