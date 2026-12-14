@@ -1,11 +1,9 @@
-/*
-📌 Question: Find the unique products sold on each date along with the count of distinct products.
+/* 📌 Question: Find the unique products sold on each date along with the count of distinct products.
 
 CREATE TABLE linkedin_day2 (
     sell_date DATE,
     product VARCHAR(50)
 );
-
 
 INSERT INTO linkedin_day2 VALUES
 ('2020-05-30', 'Headphone'),
