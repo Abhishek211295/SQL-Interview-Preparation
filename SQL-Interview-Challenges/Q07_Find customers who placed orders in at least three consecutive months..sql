@@ -1,16 +1,11 @@
---Find customers who placed orders in at least three consecutive months.
+--4. Find the 3rd highest salary from an Employee table.
+
 
 with cte as 
 (
-select customer_id, datefromparts(year(order_date), month(order_date), 1) as current_year_date
-from orders
-group by customer_id, datefromparts(year(order_date), month(order_date), 1)
-), 
-cte1 as 
-(
-select * , lag(current_year_date,2) over(partition by customer_id order by current_year_date) as prev_date
-from cte
-)
-select distinct customer_id
-from cte1
-where datediff(month , prev_date, current_year_date) =2
+Select *, 
+Dense_Rank() over(order by salary desc) as drnk
+from employee
+) 
+select distinct salary, emp_name from cte
+where drnk =3
