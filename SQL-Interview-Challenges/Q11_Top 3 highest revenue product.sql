@@ -11,9 +11,7 @@ from Orders
 group by category, product_id
 )
 Select * from cte 
-where drnk<=3
-
-Select * from (Select category, Sales, 
-DENSE_RANK() over (Partition by category order by sales desc) as drnk
-from orders) a 
 where drnk<=3;
+
+
+
